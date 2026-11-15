@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How it works — CampusBite</title>
+  <meta name="description" content="From dining hall to done. See how CampusBite turns your dining-hall menus into a personalized meal plan in five simple steps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#16443a',
+            'primary-bg': '#ccf0e4',
+            accent: '#ff7a45',
+            'accent-dark': '#db5732',
+            ink: '#1e1c1a',
+            muted: '#74716c',
+            bg: '#f0f0ef',
+            'bg-muted': '#c9c7c4',
+            mango: '#fff8f0',
+            bone: '#fdf9f4',
+          },
+          fontFamily: {
+            display: ['Satoshi Variable', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          screens: {
+            xs: '480px',
+            dt: '960px',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-full bg-mango text-ink font-sans">
+
+  <header class="sticky top-0 z-20 bg-mango/[0.64] backdrop-blur-[3px] border-b border-bg px-6">
+    <div class="max-w-[1200px] mx-auto flex items-center gap-6 h-20">
+      <div class="flex items-center gap-2 w-[140px] shrink-0">
+        <div class="flex items-center justify-center shrink-0">
+          <img src="logo.svg" alt="CampusBite logo" class="w-[34px] h-[22.7px] block" />
+        </div>
+        <span class="font-display font-bold text-[15.13px] leading-none text-primary whitespace-nowrap">CampusBite</span>
+      </div>
+      <nav class="flex-1 hidden dt:flex items-center justify-center gap-8">
+        <a href="index.html#top" class="font-display font-medium text-sm leading-[1.35] text-muted no-underline transition-colors duration-150 hover:text-ink">Home</a>
+        <a href="how-it-works.html" class="font-display font-medium text-sm leading-[1.35] text-accent no-underline transition-colors duration-150 hover:text-accent-dark">How it works</a>
+        <a href="about.html" class="font-display font-medium text-sm leading-[1.35] text-muted no-underline transition-colors duration-150 hover:text-ink">About</a>
+        <a href="for-campuses.html" class="font-display font-medium text-sm leading-[1.35] text-muted no-underline transition-colors duration-150 hover:text-ink">For campuses</a>
+        <a href="contact.html" class="font-display font-medium text-sm leading-[1.35] text-muted no-underline transition-colors duration-150 hover:text-ink">Contact</a>
+      </nav>
+      <div class="w-[140px] hidden dt:flex justify-end shrink-0">
+        <a href="index.html#download" class="inline-flex items-center justify-center gap-1.5 bg-accent text-white font-sans font-semibold text-sm leading-6 border-0 rounded-[10px] px-4 py-2.5 cursor-pointer no-underline shadow-[0_4px_2px_rgba(255,122,69,0.02),0_13px_5px_rgba(255,122,69,0.04),0_30px_12px_rgba(255,122,69,0.05),0_100px_40px_rgba(255,122,69,0.07)] transition-colors duration-150 hover:bg-accent-dark active:scale-[0.97]">Get the app</a>
+      </div>
+      <button id="menu-toggle" class="group dt:hidden ml-auto flex flex-col items-center justify-center gap-1.5 w-10 h-10 shrink-0" aria-label="Toggle menu" aria-expanded="false">
+        <span class="block w-6 h-0.5 bg-ink rounded-full transition-transform duration-200 group-[.is-open]:translate-y-2 group-[.is-open]:rotate-45"></span>
+        <span class="block w-6 h-0.5 bg-ink rounded-full transition-opacity duration-200 group-[.is-open]:opacity-0"></span>
+        <span class="block w-6 h-0.5 bg-ink rounded-full transition-transform duration-200 group-[.is-open]:-translate-y-2 group-[.is-open]:-rotate-45"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden dt:hidden flex-col gap-1 border-t border-bg bg-mango px-6 py-4">
+      <a href="index.html#top" class="font-display font-medium text-base text-muted no-underline py-2 transition-colors duration-150 hover:text-ink">Home</a>
+      <a href="how-it-works.html" class="font-display font-medium text-base text-accent no-underline py-2 transition-colors duration-150 hover:text-accent-dark">How it works</a>
+      <a href="about.html" class="font-display font-medium text-base text-muted no-underline py-2 transition-colors duration-150 hover:text-ink">About</a>
+      <a href="for-campuses.html" class="font-display font-medium text-base text-muted no-underline py-2 transition-colors duration-150 hover:text-ink">For campuses</a>
+      <a href="contact.html" class="font-display font-medium text-base text-muted no-underline py-2 transition-colors duration-150 hover:text-ink">Contact</a>
+      <a href="index.html#download" class="inline-flex items-center justify-center gap-1.5 bg-accent text-white font-sans font-semibold text-sm leading-6 border-0 rounded-[10px] px-4 py-2.5 cursor-pointer no-underline mt-2 transition-colors duration-150 hover:bg-accent-dark active:scale-[0.97]">Get the app</a>
+    </div>
+  </header>
+
+  <section class="py-24 px-6 dt:py-32 flex flex-col items-start dt:items-center text-left dt:text-center">
+    <div class="max-w-[640px] flex flex-col items-start dt:items-center gap-6">
+      <div class="inline-flex items-center gap-2 bg-white border border-bg rounded-full px-3 py-2">
+        <span class="w-4 h-4 flex items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(255,122,69,0.18)]"></span>
+        </span>
+        <span class="font-display font-bold text-sm text-accent-dark whitespace-nowrap">HOW IT WORKS</span>
+      </div>
+      <h1 class="font-display font-black text-[56px] dt:text-[64px] leading-[1.05] tracking-[-1.6px] text-ink">From dining hall to <span class="text-accent">done.</span></h1>
+      <p class="font-medium text-[18px] dt:text-[22px] leading-[1.65] text-muted max-w-[42rem]">CampusBite fits the meals you're already eating. Here's the whole journey, five steps setup to daily habit.</p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16 dt:pb-24">
+    <div class="max-w-[1200px] mx-auto flex flex-col gap-20 dt:gap-32">
+
+      <div class="flex flex-col dt:flex-row items-center gap-10 dt:gap-20">
+        <div class="w-full max-w-[240px] dt:max-w-[300px] aspect-[0.42] overflow-hidden shrink-0 mx-auto">
+          <img src="howitworks_phones/phone.png" alt="Select your campus screen" class="w-full h-full object-cover object-center block" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-4 text-left">
+          <span class="font-display font-black text-sm text-accent">01 · SET UP</span>
+          <h3 class="font-display font-black text-[28px] dt:text-[36px] leading-[1.1] text-ink">Find your campus</h3>
+          <p class="font-sans font-normal text-lg leading-[1.6] text-muted">Search your university and CampusBite loads the real dining-hall menus your meal plan already covers.</p>
+          <ul class="flex flex-col gap-3 mt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Every hall on your campus, in one place</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Menus refresh automatically every morning</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col dt:flex-row-reverse items-center gap-10 dt:gap-20">
+        <div class="w-full max-w-[240px] dt:max-w-[300px] aspect-[0.42] overflow-hidden shrink-0 mx-auto">
+          <img src="howitworks_phones/phone-1.png" alt="Your plan is ready screen" class="w-full h-full object-cover object-center block" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-4 text-left">
+          <span class="font-display font-black text-sm text-accent">02 · PERSONALIZE</span>
+          <h3 class="font-display font-black text-[28px] dt:text-[36px] leading-[1.1] text-ink">Build your plan in a minute</h3>
+          <p class="font-sans font-normal text-lg leading-[1.6] text-muted">Answer a few quick questions about your goal, body, activity, and dietary needs, and we build your targets.</p>
+          <ul class="flex flex-col gap-3 mt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Targets from your goal, not a generic diet</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">See how many menu items already fit your plan</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col dt:flex-row items-center gap-10 dt:gap-20">
+        <div class="w-full max-w-[240px] dt:max-w-[300px] aspect-[0.42] overflow-hidden shrink-0 mx-auto">
+          <img src="howitworks_phones/phone-2.png" alt="Dining hall menu screen" class="w-full h-full object-cover object-center block" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-4 text-left">
+          <span class="font-display font-black text-sm text-accent">03 · EVERY DAY</span>
+          <h3 class="font-display font-black text-[28px] dt:text-[36px] leading-[1.1] text-ink">Browse menus made for you</h3>
+          <p class="font-sans font-normal text-lg leading-[1.6] text-muted">See exactly what every dining hall is serving today, filtered to fit your diet before you even walk in.</p>
+          <ul class="flex flex-col gap-3 mt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Off-diet items flagged before you eat them</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Calories and protein on every dish</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col dt:flex-row-reverse items-center gap-10 dt:gap-20">
+        <div class="w-full max-w-[240px] dt:max-w-[300px] aspect-[0.42] overflow-hidden shrink-0 mx-auto">
+          <img src="howitworks_phones/phone-3.png" alt="Daily meal logging screen" class="w-full h-full object-cover object-center block" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-4 text-left">
+          <span class="font-display font-black text-sm text-accent">04 · LOG</span>
+          <h3 class="font-display font-black text-[28px] dt:text-[36px] leading-[1.1] text-ink">Log a whole day in seconds</h3>
+          <p class="font-sans font-normal text-lg leading-[1.6] text-muted">Swipe to log breakfast, lunch, and dinner. Calories and macros fill in automatically, no searching a database.</p>
+          <ul class="flex flex-col gap-3 mt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Swipe right to log, left to skip</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Ate something off-plan? Log it in a tap</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col dt:flex-row items-center gap-10 dt:gap-20">
+        <div class="w-full max-w-[240px] dt:max-w-[300px] aspect-[0.42] overflow-hidden shrink-0 mx-auto">
+          <img src="howitworks_phones/phone-4.png" alt="Profile and progress screen" class="w-full h-full object-cover object-center block" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col items-start gap-4 text-left">
+          <span class="font-display font-black text-sm text-accent">05 · STAY ON TRACK</span>
+          <h3 class="font-display font-black text-[28px] dt:text-[36px] leading-[1.1] text-ink">Watch your progress build</h3>
+          <p class="font-sans font-normal text-lg leading-[1.6] text-muted">Streaks, weekly trends, and gentle insights show what's working, and never shame a meal.</p>
+          <ul class="flex flex-col gap-3 mt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Streaks and weekly goal tracking</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 shrink-0 mt-0.5 flex items-center justify-center rounded-full bg-primary-bg text-primary text-xs font-bold">✓</span>
+              <span class="font-sans font-normal text-base leading-[1.5] text-ink">Trends and insights that keep you going</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-16 dt:py-24 px-6 flex justify-center">
+    <div class="w-full max-w-[1200px] bg-[linear-gradient(135deg,#1c5c47_0%,#16443a_100%)] rounded-[32px] px-6 py-20 flex flex-col items-center text-center gap-6">
+      <h2 class="font-display font-black text-[36px] dt:text-[48px] leading-[1.1] text-white">That's the whole thing.</h2>
+      <p class="font-sans font-normal text-xl text-white/85">Set up once, then it's one swipe a meal. Free on iOS and Android.</p>
+      <div class="flex items-center gap-4 flex-wrap mt-2">
+        <a href="#" class="inline-flex h-[52px] w-[180px] no-underline" aria-label="Download on the App Store">
+          <img src="App Store.svg" alt="Download on the App Store" class="w-full h-full block" />
+        </a>
+        <a href="#" class="inline-flex h-[52px] w-[180px] no-underline" aria-label="Get it on Google Play">
+          <img src="Google Play.svg" alt="Get it on Google Play" class="w-full h-full block" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-primary px-6 pt-16 pb-8">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="flex flex-col dt:flex-row justify-between gap-10 dt:gap-12">
+        <div class="flex flex-col gap-4 max-w-none dt:max-w-[340px]">
+          <div class="flex items-center gap-2 w-auto">
+            <div class="flex items-center justify-center shrink-0">
+              <img src="logo.svg" alt="CampusBite logo" class="w-[34px] h-[22.7px] block brightness-0 invert" />
+            </div>
+            <span class="font-display font-bold text-[15.13px] text-white">CampusBite</span>
+          </div>
+          <p class="font-sans font-normal text-[15px] leading-[1.5] text-white/65">Smart eating for campus life. Personalized meal tracking from your real dining-hall menus.</p>
+        </div>
+        <div class="flex gap-10 dt:gap-20 flex-wrap">
+          <div class="flex flex-col gap-4">
+            <h4 class="font-display font-bold text-sm tracking-[0.02em] text-white uppercase">Product</h4>
+            <a href="how-it-works.html" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">How it works</a>
+            <a href="for-campuses.html" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">For campuses</a>
+            <a href="download.html" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">Download</a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h4 class="font-display font-bold text-sm tracking-[0.02em] text-white uppercase">Company</h4>
+            <a href="index.html#top" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">Home</a>
+            <a href="about.html" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">About</a>
+            <a href="contact.html" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">Contact</a>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h4 class="font-display font-bold text-sm tracking-[0.02em] text-white uppercase">Legal</h4>
+            <a href="#" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">Terms &amp; Conditions</a>
+            <a href="#" class="font-sans font-normal text-[15px] text-white/65 no-underline transition-colors duration-150 hover:text-white">Privacy &amp; Policy</a>
+          </div>
+        </div>
+      </div>
+      <hr class="mt-12 mb-6 border-0 border-t border-white/15" />
+      <div class="flex flex-col dt:flex-row justify-between items-start dt:items-center flex-wrap gap-4 font-sans font-normal text-sm text-white/55">
+        <span>© 2026 CampusBite · Powered by Ocean Development</span>
+        <span>Made for campuses 🍔</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (!menuToggle || !mobileMenu) return;
+
+      function closeMenu() {
+        menuToggle.classList.remove('is-open');
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function openMenu() {
+        menuToggle.classList.add('is-open');
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+
+      menuToggle.addEventListener('click', function () {
+        if (menuToggle.classList.contains('is-open')) closeMenu();
+        else openMenu();
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 960) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
