@@ -688,6 +688,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .foot { padding-top: clamp(56px, 7vw, 96px); overflow: hidden; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
 .foot-brand p { margin-top: 14px; font-size: 15px; color: var(--stone); }
+.foot-social { display: flex; gap: 10px; margin-top: 20px; }
+.foot-social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line-2); color: var(--ink); transition: background-color .25s, border-color .25s, color .25s, transform .5s var(--spring); }
+.foot-social a:hover { background: var(--forest); border-color: var(--forest); color: #fff; transform: translateY(-2px); }
+.foot-social a:active { transform: translateY(0) scale(.96); transition-duration: .1s; }
+.foot-social svg { width: 20px; height: 20px; }
 .foot-col { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; }
 .foot-col b { font-weight: 650; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
 .foot-col a, .foot-col span { color: var(--stone); text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
@@ -702,7 +707,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 820px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 
 /* ---------- legal pages (terms.html, privacy.html) ----------
-   Built from the app's lib/legal.ts. A reading page: the text in one column at
+   The only copy of both documents; the app opens these pages. A reading page: the text in one column at
    a comfortable measure, the sections listed beside it and following the
    reader; on a phone the list folds away above the text. */
 .legal { padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 96px)) 0 clamp(40px, 5vw, 64px); }
