@@ -433,5 +433,30 @@
     });
   })();
 
+  /* ---------- legal pages: the contents follow the reader ----------
+     Beside the text on a wide screen (always open); folded above it on a
+     phone, closing again once a section is picked. */
+  (function legal() {
+    var toc = $('.legal-toc details'); if (!toc) return;
+    var narrow = window.matchMedia('(max-width: 900px)');
+    function fit() { toc.open = !narrow.matches; }
+    fit();
+    if (narrow.addEventListener) narrow.addEventListener('change', fit);
+    toc.addEventListener('click', function (e) { if (narrow.matches && e.target.closest('a')) toc.open = false; });
+
+    if (!('IntersectionObserver' in window)) return;
+    var byId = {}, current = null;
+    $$('a', toc).forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    function mark(id) {
+      if (current) current.classList.remove('on');
+      current = byId[id] || null;
+      if (current) current.classList.add('on');
+    }
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    $$('.legal-doc section').forEach(function (s) { so.observe(s); });
+  })();
+
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();

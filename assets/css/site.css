@@ -440,8 +440,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* photo estimate */
 .snap { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; }
-.snap-cam { position: relative; aspect-ratio: 1; border-radius: 22px; background: #2B2724; padding: 14px; overflow: hidden; }
-.snap-pic { display: block; width: 100%; height: 100%; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.snap-cam { position: relative; aspect-ratio: 1; border-radius: 22px; background: #2B2724; overflow: hidden; }
+/* Pinned 14px inside the frame. Not width/height 100% in padding: WebKit
+   resolves that height against the whole square and the tile ran off the bottom. */
+.snap-pic { position: absolute; inset: 14px; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.snap-pic img { width: 100%; height: 100%; object-fit: contain; }
 .scanline { position: absolute; left: 10px; right: 10px; top: 14px; height: 2px; border-radius: 2px; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 122, 69, .18); opacity: 0; }
 .snap.run .scanline { animation: scan 1.6s var(--ease) 2 alternate; }
 @keyframes scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(118px); } }
@@ -690,8 +693,74 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .foot-col a, .foot-col span { color: var(--stone); text-decoration: none; overflow-wrap: anywhere; transition: color .2s; }
 .foot-col a:hover { color: var(--forest); }
 .foot-base { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: var(--stone); }
-.foot-word { margin-top: clamp(24px, 4vw, 48px); margin-bottom: -.03em; text-align: center; font-weight: 680; font-size: clamp(76px, 18.5vw, 280px); line-height: .8; letter-spacing: -.06em; color: var(--forest); white-space: nowrap; user-select: none; }
+/* The wordmark takes no clicks: its letters stand taller than its .8 line, and in
+   Chrome they covered the row of links above it. */
+.foot-word { margin-top: clamp(24px, 4vw, 48px); margin-bottom: -.03em; text-align: center; font-weight: 680; font-size: clamp(76px, 18.5vw, 280px); line-height: .8; letter-spacing: -.06em; color: var(--forest); white-space: nowrap; user-select: none; pointer-events: none; }
+.foot-legal, .foot-legal nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-legal a { color: var(--stone); text-decoration: none; transition: color .2s; }
+.foot-legal a:hover, .foot-legal a[aria-current="page"] { color: var(--forest); }
 @media (max-width: 820px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
+
+/* ---------- legal pages (terms.html, privacy.html) ----------
+   Built from the app's lib/legal.ts. A reading page: the text in one column at
+   a comfortable measure, the sections listed beside it and following the
+   reader; on a phone the list folds away above the text. */
+.legal { padding: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 96px)) 0 clamp(40px, 5vw, 64px); }
+.legal-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; padding-bottom: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line-2); }
+.legal-head h1 { margin-top: 16px; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -.035em; }
+.legal-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.legal-date { font-size: 15px; color: var(--stone); }
+.legal-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.legal-switch a { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: background-color .25s, color .25s, transform .5s var(--spring); }
+.legal-switch a:hover { color: var(--ink); background: rgba(30, 28, 26, .05); }
+.legal-switch a:active { transform: scale(.98); }
+.legal-switch a[aria-current="page"] { background: var(--forest); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+
+.legal-body { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 5vw, 64px); }
+.legal-toc { position: sticky; top: calc(var(--nav-h) + 32px); max-height: calc(100dvh - var(--nav-h) - 64px); overflow-y: auto; }
+.legal-toc summary { margin-bottom: 14px; font-weight: 650; font-size: 14px; letter-spacing: .02em; color: var(--ink); list-style: none; }
+.legal-toc summary::-webkit-details-marker { display: none; }
+.legal-toc ol { display: grid; gap: 2px; border-left: 1px solid var(--line-2); }
+.legal-toc a { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); gap: 4px; margin-left: -1px; padding: 7px 0 7px 14px; border-left: 2px solid transparent; font-size: 14.5px; line-height: 1.35; color: var(--stone); text-decoration: none; transition: color .2s, border-color .3s; }
+.legal-toc a span { padding-top: 1px; font-family: var(--f-num); font-weight: 500; font-size: 12.5px; }
+.legal-toc a:hover { color: var(--ink); }
+.legal-toc a.on { border-left-color: var(--orange); color: var(--forest); font-weight: 600; }
+
+.legal-doc { max-width: 44em; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+.legal-intro { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; color: var(--ink); }
+.legal-doc section { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.legal-doc h2 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; font-weight: 620; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
+.legal-doc h2 .n { flex: none; min-width: 1.5em; font-family: var(--f-num); font-weight: 500; font-size: .78em; letter-spacing: 0; color: var(--orange-deep); }
+.legal-doc p + p { margin-top: 1.1em; }
+.legal-doc .lead { font-weight: 650; color: var(--ink); }
+/* Sections 10 and 11 are in capitals, as written; a touch smaller and looser to stay readable. */
+.legal-doc .caps { font-size: 15px; line-height: 1.75; letter-spacing: .015em; }
+.legal-doc ul { display: grid; gap: .55em; margin-top: .6em; }
+.legal-doc li { position: relative; padding-left: 26px; }
+.legal-doc li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.legal-doc li b { font-weight: 650; color: var(--ink); }
+.legal-doc a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+@media (min-width: 901px) { .legal-toc summary { pointer-events: none; } }
+@media (max-width: 900px) {
+  .legal-head { grid-template-columns: minmax(0, 1fr); }
+  .legal-aside { align-items: flex-start; }
+  .legal-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .legal-toc { position: static; max-height: none; overflow: visible; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+  .legal-toc summary { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 16px 20px; cursor: pointer; }
+  .legal-toc summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease); }
+  .legal-toc details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .legal-toc ol { margin: 0 20px 16px; }
+  .legal-doc section { margin-top: 32px; padding-top: 32px; }
+}
+@media (max-width: 420px) { .legal-switch a { padding: 0 14px; font-size: 14px; } }
+@media print {
+  .nav, .skip, .legal-toc, .legal-switch, .foot, body::after { display: none !important; }
+  body { background: #fff; }
+  .legal { padding: 0; }
+  .legal-body { display: block; margin-top: 24px; }
+  .legal-doc { max-width: none; }
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
